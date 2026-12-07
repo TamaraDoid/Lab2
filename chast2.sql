@@ -13,6 +13,7 @@ AND surname LIKE 'В%';
 
 
 -- Создать таблицу, содержащую данные 1 запроса с указанием авторов. --
+CREATE TABLE books_90s AS
 SELECT
     Books.book_id,
     Books.author_id,
@@ -25,7 +26,6 @@ SELECT
     Authors.patronymic,
     Authors.nationality,
     Authors.occupation
-INTO Books_90s_Authors
 FROM Books
 JOIN Authors
 ON Books.author_id = Authors.author_id
