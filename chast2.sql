@@ -1,3 +1,4 @@
+-- Выбрать все книги, выпущенные в 90-годах, объемом более 200 страниц.--
 SELECT *
 FROM Books
 WHERE publication_year BETWEEN 1990 AND 1999
@@ -5,7 +6,7 @@ AND page_count > 200;
 
 
 
-
+-- Выбрать всех отечественных авторов с фамилией на букву "В" --
 SELECT *
 FROM Authors
 WHERE nationality = 'Русский'
@@ -13,7 +14,7 @@ AND surname ILIKE 'В%';
 
 
 
-
+-- Создать таблицу, содержащую данные 1 запроса с указанием авторов. --
 DROP TABLE IF EXISTS books_90s;
 
 CREATE TABLE books_90s AS
@@ -37,7 +38,7 @@ AND Books.page_count > 200;
 
 
 
-
+-- Добавить в созданную таблицу книги, выпущенные в 80-годах --
 INSERT INTO books_90s (
     book_id,
     author_id,
@@ -70,20 +71,20 @@ WHERE Books.publication_year BETWEEN 1980 AND 1989;
 
 
 
-
+-- В созданной таблице для всех книг 1995 года изменить год издания на 1996 --
 UPDATE books_90s
 SET publication_year = 1996
 WHERE publication_year = 1995;
 
 
 
-
+-- Удалить из созданной таблицы записи для всех книг, фамилии авторов которых начинаются на букву "А" --
 DELETE FROM books_90s
 WHERE surname ILIKE 'А%';
 
 
 
-
+-- Посчитать, сколько книг каждого автора хранится в библиотеке --
 SELECT
     Authors.author_id,
     Authors.surname,
