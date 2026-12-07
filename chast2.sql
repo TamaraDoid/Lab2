@@ -10,7 +10,7 @@ AND page_count > 200;
 SELECT *
 FROM Authors
 WHERE nationality = 'Русский'
-AND surname ILIKE 'В%';
+AND UPPER(surname) LIKE 'В%';
 
 
 
